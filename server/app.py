@@ -63,10 +63,18 @@ class Login(Resource):
     
 class Logout(Resource):
     def delete(self):
-        # Remove user_id from session if it exists
         session.pop('user_id', None)
         return {}, 204  # No content
 
+class CheckSession(Resource):
+    def get(self):
+        user_id = session.get('user_id')
+        if user_id:
+            user = User.query.get(user_id)
+            if user:
+                return UserSchema().dump(user), 200
+
+        return {}, 401
 
 
 api.add_resource(ClearSession, '/clear')
@@ -74,6 +82,8 @@ api.add_resource(IndexArticle, '/articles')
 api.add_resource(ShowArticle, '/articles/<int:id>')
 api.add_resource(Login, '/login')
 api.add_resource(Logout, '/logout')
+api.add_resource(CheckSession, '/check_session')
+
 
 
 
