@@ -60,12 +60,21 @@ class Login(Resource):
             return UserSchema().dump(user), 200
 
         return {'error': 'Unauthorized'}, 401
+    
+class Logout(Resource):
+    def delete(self):
+        # Remove user_id from session if it exists
+        session.pop('user_id', None)
+        return {}, 204  # No content
+
 
 
 api.add_resource(ClearSession, '/clear')
 api.add_resource(IndexArticle, '/articles')
 api.add_resource(ShowArticle, '/articles/<int:id>')
 api.add_resource(Login, '/login')
+api.add_resource(Logout, '/logout')
+
 
 
 if __name__ == '__main__':
